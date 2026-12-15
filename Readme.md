@@ -1,0 +1,1 @@
+StockSmart: inventory and sales tracker for a small shop
