@@ -1,6 +1,6 @@
 const express = require('express');
 const { z } = require('zod');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 const { register, login, me } = require('../controllers/auth');

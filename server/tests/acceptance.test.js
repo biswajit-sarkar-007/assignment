@@ -334,10 +334,9 @@ describe('Acceptance sequence (4.7a), Concurrency, and IST Sales Report', () => 
       .send({ type: 'sale', quantity: 1 });
     expect(saleRes.status).toBe(201);
 
-    await Movement.updateOne(
-      { _id: saleRes.body.movement._id },
-      { $set: { createdAt: new Date('2026-12-08T19:00:00Z') } },
-      { timestamps: false }
+    await Movement.collection.updateOne(
+      { _id: new mongoose.Types.ObjectId(saleRes.body.movement._id) },
+      { $set: { createdAt: new Date('2026-12-08T19:00:00Z') } }
     );
 
     const reportRes = await request(app)

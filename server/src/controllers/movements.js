@@ -41,7 +41,7 @@ const createMovement = asyncHandler(async (req, res) => {
     const updated = await Product.findOneAndUpdate(
       { _id: productId, owner: ownerId },
       { $inc: { quantity, stockValue: valueChange } },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!updated) {
@@ -91,7 +91,7 @@ const createMovement = asyncHandler(async (req, res) => {
       const updated = await Product.findOneAndUpdate(
         { _id: productId, owner: ownerId, quantity: Q, stockValue: V },
         { $inc: { quantity: -quantity, stockValue: -costRemoved } },
-        { new: true }
+        { returnDocument: 'after' }
       );
 
       if (!updated) {
@@ -145,7 +145,7 @@ const createMovement = asyncHandler(async (req, res) => {
       const updated = await Product.findOneAndUpdate(
         { _id: productId, owner: ownerId, quantity: Q, stockValue: V },
         { $inc: { quantity, stockValue: -costRemoved } },
-        { new: true }
+        { returnDocument: 'after' }
       );
 
       if (!updated) {
@@ -176,7 +176,7 @@ const createMovement = asyncHandler(async (req, res) => {
       const updated = await Product.findOneAndUpdate(
         { _id: productId, owner: ownerId, quantity: Q, stockValue: V },
         { $inc: { quantity, stockValue: valueAdded } },
-        { new: true }
+        { returnDocument: 'after' }
       );
 
       if (!updated) {
